@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprinkler · English through Art History</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">✿</span>
+      <span>Sprinkler</span>
+    </a>
+    <nav class="nav">
+      <a href="#/">Lessons</a>
+      <a href="#/glossary">Glossary</a>
+      <a href="#/progress">Progress</a>
+      <a href="#/drinks">Drinks</a>
+      <a href="#/recipes">Vegetarian</a>
+      <a href="#/mysteries">Mysteries</a>
+      <a href="#/evolution">Evolution of Art</a>
+      <a href="#/festive">Festive</a>
+    </nav>
+    <label class="teacher-toggle" title="Show answer keys, model answers and teacher notes">
+      <input type="checkbox" id="teacherMode">
+      <span>Teacher mode</span>
+    </label>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="confetti" aria-hidden="true"></div>
+
+  <footer class="footer">
+    Sprinkler · C1 English for art historians · progress is saved in this browser only
+  </footer>
+
+  <script src="data/lessons.js"></script>
+  <script src="data/drinks.js"></script>
+  <script src="data/recipes.js"></script>
+  <script src="data/mysteries.js"></script>
+  <script src="data/evolution.js"></script>
+  <script src="data/festive.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# Sprinkler
+
+English as a second language (ESL) lessons for a PhD-level fine art scholar, taught through art history. Built for a **teacher and learner working together** at **C1 (advanced)** level.
+
+## Run it
+
+No build step and no dependencies. Plain HTML, CSS and JavaScript.
+
+- **Easiest:** open `index.html` in a browser.
+- **Or serve it locally:**
+
+  ```powershell
+  python -m http.server 8000 --directory C:\Develop\sprinkler
+  ```
+
+  Then open http://localhost:8000.
+
+## What's inside
+
+| Area | Contents |
+|---|---|
+| Lessons (7) | Alberti, Caravaggio, *Las Meninas*, *Olympia*, Duchamp's *Fountain*, Panofsky's iconology, Artemisia Gentileschi and Nochlin |
+| Read | C1 passage; glossed terms highlighted (hover for definition) |
+| Vocabulary | Flip cards: part of speech, definition, example |
+| Practice | Comprehension (multiple choice), vocabulary gap-fill with word bank, academic-language task (hedging, reporting verbs, nominalisation, concession, passive, defining, evaluation) |
+| Discuss | Seminar prompts plus useful discussion phrases |
+| Lesson plan | Editable plan per lesson: session date, objectives, six timed stages (warm-up → wrap-up) with running total and done ticks, homework, teacher's notes; auto-saved; printable |
+| Drinks | Main tab of 29 classic cocktail recipes (including 5 alcohol-free) with glass, ingredients in ml, method, garnish; filter by base spirit and search by ingredient. Content in `data/drinks.js` |
+| Vegetarian | Main tab next to Drinks with 23 vegetarian recipes (14 vegan) from around the world. Each shows course, origin, servings, time, ingredients and method; filter by course or vegan, and search by ingredient. Content in `data/recipes.js` |
+| Mysteries | Main tab of 7 famous murder mysteries (Poe, Conan Doyle, Chesterton, Christie). Each has an original summary of the case, key words, comprehension questions, discussion prompts, a "Whodunit?" guess box and a spoiler-hidden solution. Content in `data/mysteries.js` |
+| Evolution of Art | Main tab with a timeline of 20 periods and movements, from prehistoric to contemporary. Each shows dates, a summary, characteristics, key artists and key works with their locations, and links to related lessons. Content in `data/evolution.js` |
+| Festive | Main tab of progressive talking points for festive family gatherings: ground rules for calm conversation, polite phrases, and 7 topics (climate, healthcare, wages, immigration, LGBTQ+ equality, housing, public services). Each topic has an opener, talking points, "if they say / you could say" replies and common ground. Content in `data/festive.js` |
+| Glossary | Every term, searchable |
+| Progress | Overall %, lessons complete, first-try accuracy; reset button |
+| Teacher mode | Header toggle. Shows answer keys, model answers and teacher notes |
+| Motivation | Encouraging feedback on every answer, progress meters, confetti "sprinkles" on success |
+
+Progress is saved in the browser's `localStorage` only.
+
+## Files
+
+- `index.html`: page shell
+- `styles.css`: warm, uplifting visual style; respects reduced-motion settings
+- `app.js`: routing, views, exercises, progress
+- `data/lessons.js`: all lesson content. Add a lesson by appending an object with the same shape.
+
+## Content accuracy
+
+Art history content is limited to well-documented facts (dates, locations, publications). There are no direct quotations. Contested points (for example, which figure is Matthew in Caravaggio's *Calling*, and the authorship of *Fountain*) are presented as contested. Check any new content against reliable sources before adding it.
