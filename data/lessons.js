@@ -273,6 +273,240 @@ window.SPRINKLER_LESSONS = [
       "How do the two versions of Judith differ, and why might that matter?"
     ],
     teacher: "Handle the biographical material with care and let the learner set the tone of discussion. Draw attention to dating hedges (<em>generally dated, around</em>). Evaluative adjectives should be paired with evidence; ask the learner to justify each one."
+  },
+  {
+    id: "vermeer",
+    title: "Vermeer and the Question of Optics",
+    period: "Dutch Golden Age · c. 1665",
+    focus: "Speculating about the past (modal perfects)",
+    passage: [
+      "Johannes Vermeer (1632–1675) spent his career in Delft, and only about three dozen paintings are now generally attributed to him. <em>Girl with a Pearl Earring</em>, painted around 1665 and held by the Mauritshuis in The Hague, is not a portrait in the conventional sense but a <em>tronie</em>: a study of a face, expression or costume type, a genre popular in the Dutch Republic. The sitter's identity is unknown.",
+      "The luminous effects in Vermeer's pictures have long prompted speculation about his working methods. In <em>Vermeer's Camera</em> (2001), Philip Steadman argued that Vermeer may have used a camera obscura, an optical device that projects an image onto a surface. Others contend that the evidence is circumstantial and that the optical qualities could equally have been achieved by careful observation. No documents confirm that he owned such a device.",
+      "Technical study continues to refine our picture of his practice. Researchers have also suggested that the famous 'pearl' may not be a real pearl at all, given its size, but perhaps glass or polished tin. In 2023 the Rijksmuseum in Amsterdam assembled twenty-eight of his paintings, the largest Vermeer exhibition ever held."
+    ],
+    vocab: [
+      { term: "tronie", pos: "n.", def: "A Dutch genre of painting depicting a face, character type or expression rather than an identifiable sitter.", example: "The work is a tronie, not a commissioned portrait." },
+      { term: "camera obscura", pos: "n.", def: "A darkened box or room in which light through a small hole or lens projects an image of the outside scene.", example: "Some scholars link his effects to the camera obscura." },
+      { term: "circumstantial", pos: "adj.", def: "(Of evidence) suggesting something indirectly rather than proving it.", example: "The case for optical aids remains circumstantial." },
+      { term: "luminous", pos: "adj.", def: "Full of or giving off light; glowing.", example: "The luminous wall seems to vibrate with light." },
+      { term: "sitter", pos: "n.", def: "A person who poses for a painting or portrait.", example: "The sitter's identity is unknown." },
+      { term: "speculation", pos: "n.", def: "The forming of theories without firm evidence.", example: "His methods have prompted much speculation." }
+    ],
+    mcq: [
+      { q: "Why is the painting described as a tronie rather than a portrait?", options: ["It shows a known patron", "It studies a face or type rather than an identified sitter", "It was painted in Italy", "It is a sculpture"], answer: 1 },
+      { q: "What did Philip Steadman argue?", options: ["Vermeer never lived in Delft", "Vermeer may have used a camera obscura", "The pearl is definitely real", "Vermeer painted 200 pictures"], answer: 1 },
+      { q: "What happened in 2023?", options: ["A new Vermeer was painted", "The Rijksmuseum held the largest Vermeer exhibition ever", "The camera obscura was found", "The sitter was identified"], answer: 1 }
+    ],
+    gaps: [
+      { text: "The case for the device is largely ___, since no documents confirm it.", answer: ["circumstantial"] },
+      { text: "The identity of the ___ remains a mystery.", answer: ["sitter"] },
+      { text: "His working methods have prompted much ___ among scholars.", answer: ["speculation"] }
+    ],
+    language: {
+      task: "Speculating about the past: rewrite using <em>may have / might have / could have / must have</em>. <br><strong>“Perhaps Vermeer used a camera obscura. It is also possible that he simply observed very carefully.”</strong>",
+      model: "Vermeer may have used a camera obscura, although he could equally have achieved these effects through careful observation. (<em>Must have</em> would be too certain here.)"
+    },
+    discuss: [
+      "Does it matter to our judgement of a painting whether the artist used optical aids?",
+      "Why might a tronie be easier for later audiences to romanticise than a portrait?",
+      "What kinds of evidence would settle the camera obscura debate?"
+    ],
+    teacher: "Map degrees of certainty: <em>must have</em> (strong), <em>may/might/could have</em> (possible), <em>can't have</em> (impossible). Note the passage's hedges: <em>generally attributed, may have, perhaps</em>. Extension: compare David Hockney's optical thesis in <em>Secret Knowledge</em> (2001)."
+  },
+  {
+    id: "hokusai",
+    title: "Hokusai's Wave and Japonisme",
+    period: "Edo Japan / Europe · c. 1831 onward",
+    focus: "Comparison and contrast",
+    passage: [
+      "Katsushika Hokusai (1760–1849) designed <em>Under the Wave off Kanagawa</em>, usually known as <em>The Great Wave</em>, around 1830–32 as part of the series <em>Thirty-six Views of Mount Fuji</em>. It is a polychrome woodblock print, made in a collaborative process in which a designer, block carvers, printers and a publisher each played a part, and it was produced in large numbers for a popular market. Its striking blues include imported Prussian blue, a synthetic pigment that was then fashionable in Japan.",
+      "Such prints belonged to <em>ukiyo-e</em>, 'pictures of the floating world', a genre associated with urban entertainment, actors, courtesans and travel. After Japan's ports were opened to Western trade in the 1850s, prints reached Europe in quantity. The critic Philippe Burty coined the term <em>japonisme</em> in 1872 to describe the resulting enthusiasm for Japanese art.",
+      "European artists responded in different ways. Van Gogh made painted copies of prints by Hiroshige in 1887, while Monet collected Japanese prints and displayed them in his house at Giverny. Flattened space, bold outlines, cropped compositions and high viewpoints all left their mark on modern European painting, although scholars now stress that this was a selective and often romanticised reading of Japanese culture."
+    ],
+    vocab: [
+      { term: "woodblock print", pos: "n.", def: "A print made by carving an image into a wooden block, inking it and pressing it onto paper.", example: "Each colour required a separate woodblock." },
+      { term: "polychrome", pos: "adj.", def: "Made in several colours.", example: "Polychrome prints required great technical skill." },
+      { term: "pigment", pos: "n.", def: "A coloured substance used to make paint or ink.", example: "Prussian blue was a synthetic pigment." },
+      { term: "japonisme", pos: "n.", def: "The influence of, and fashion for, Japanese art in nineteenth-century Europe.", example: "Japonisme transformed Parisian taste." },
+      { term: "cropped", pos: "adj.", def: "Cut off at the edges, so that parts of the subject lie outside the frame.", example: "Degas used cropped compositions." },
+      { term: "romanticised", pos: "adj.", def: "Presented as more idealised or attractive than the reality.", example: "Europe held a romanticised image of Japan." }
+    ],
+    mcq: [
+      { q: "Which series does The Great Wave belong to?", options: ["Fifty-three Stations of the Tōkaidō", "Thirty-six Views of Mount Fuji", "One Hundred Views of Edo", "The Floating World"], answer: 1 },
+      { q: "Who coined the term japonisme?", options: ["Van Gogh", "Monet", "Philippe Burty", "Hokusai"], answer: 2 },
+      { q: "What caveat do scholars now add about japonisme?", options: ["It never happened", "It was a selective and often romanticised reading of Japan", "It only affected sculpture", "It began in 1950"], answer: 1 }
+    ],
+    gaps: [
+      { text: "The ___ print was produced by a team of designer, carvers and printers.", answer: ["woodblock"] },
+      { text: "Prussian blue was a synthetic ___ imported into Japan.", answer: ["pigment"] },
+      { text: "Painters adopted ___ compositions in which figures are cut off by the frame.", answer: ["cropped"] }
+    ],
+    language: {
+      task: "Comparison and contrast: write two sentences comparing how Van Gogh and Monet engaged with Japanese prints. Use <em>whereas, while, similarly, by contrast</em>.",
+      model: "Whereas Van Gogh made painted copies of prints by Hiroshige, Monet collected Japanese prints and displayed them at home. Both artists, however, absorbed features such as flattened space and bold design."
+    },
+    discuss: [
+      "How does a mass-produced print challenge Western ideas of the unique masterpiece?",
+      "Is 'influence' the right word for japonisme, or does it hide an unequal exchange?",
+      "What does the collaborative making of ukiyo-e suggest about authorship?"
+    ],
+    teacher: "Check the punctuation of <em>whereas/while</em> (subordinating, one sentence) against <em>by contrast/similarly</em> (adverbials, often after a full stop). Link to the Evolution of Art tab (Impressionism, Post-Impressionism) for context."
+  },
+  {
+    id: "impressionism",
+    title: "1874: The First Impressionist Exhibition",
+    period: "Impressionism · 1872–1886",
+    focus: "Cause and effect",
+    passage: [
+      "On 15 April 1874 a group of artists who called themselves the Société anonyme des artistes peintres, sculpteurs, graveurs opened an independent exhibition at 35 boulevard des Capucines in Paris, in the former studio of the photographer Nadar. Some thirty artists took part, including Claude Monet, Pierre-Auguste Renoir, Edgar Degas, Camille Pissarro, Paul Cézanne and Berthe Morisot.",
+      "By exhibiting independently, the group bypassed the jury of the official Salon, which had repeatedly rejected or poorly hung their work. Among Monet's entries was <em>Impression, Sunrise</em> (1872), a loosely painted view of the port of Le Havre. The critic Louis Leroy seized on its title in a satirical review in the journal <em>Le Charivari</em>, mocking the painters as 'Impressionists'. The label, intended as an insult, was soon adopted by the artists themselves.",
+      "The group went on to hold eight exhibitions between 1874 and 1886. Its members never shared a single programme: Degas, for example, disliked painting outdoors and rejected the Impressionist label. Historians therefore treat Impressionism less as a unified style than as a loose and shifting alliance united by independence from official institutions."
+    ],
+    vocab: [
+      { term: "independent", pos: "adj.", def: "Not controlled or organised by an official authority.", example: "They staged an independent exhibition." },
+      { term: "bypass", pos: "v.", def: "To avoid or go around an obstacle or authority.", example: "The artists bypassed the Salon jury." },
+      { term: "satirical", pos: "adj.", def: "Using humour, irony or exaggeration to criticise or mock.", example: "Leroy wrote a satirical review." },
+      { term: "label", pos: "n.", def: "A name or description given to a person or group, often a simplification.", example: "The label stuck." },
+      { term: "alliance", pos: "n.", def: "A union of people or groups for mutual benefit.", example: "The group was a loose alliance." },
+      { term: "programme", pos: "n.", def: "(Art) A shared set of aims or principles.", example: "They had no single programme." }
+    ],
+    mcq: [
+      { q: "Where was the first exhibition held?", options: ["At the official Salon", "In the former studio of the photographer Nadar", "In Le Havre", "At the Louvre"], answer: 1 },
+      { q: "How did the name 'Impressionists' originate?", options: ["Monet chose it in a manifesto", "A critic used it mockingly after Monet's painting", "The Salon jury awarded it", "Degas invented it"], answer: 1 },
+      { q: "Why do historians call the group a 'loose alliance'?", options: ["They never exhibited", "Members had different aims and styles", "They were all realists", "They only met once"], answer: 1 }
+    ],
+    gaps: [
+      { text: "Exhibiting alone allowed the group to ___ the Salon jury.", answer: ["bypass"] },
+      { text: "Leroy's ___ review mocked the painters.", answer: ["satirical"] },
+      { text: "The insulting ___ was soon adopted proudly by the artists.", answer: ["label"] }
+    ],
+    language: {
+      task: "Cause and effect: link these ideas in one sentence using <em>as a result, consequently, which led to, because of</em>. <br><strong>The Salon rejected their work. They organised their own exhibition.</strong>",
+      model: "Because the Salon repeatedly rejected their work, they organised their own exhibition. / The Salon repeatedly rejected their work; as a result, they organised an independent exhibition."
+    },
+    discuss: [
+      "Can a movement exist without a shared style?",
+      "Why might an insult become a badge of identity?",
+      "What did independence from the Salon make possible, and what did it risk?"
+    ],
+    teacher: "Distinguish conjunctions (<em>because, so</em>) from sentence adverbials (<em>consequently, as a result</em>) and prepositions (<em>because of, owing to</em> + noun). Pairs well with the <em>Olympia</em> lesson on the Salon."
+  },
+  {
+    id: "benjamin",
+    title: "Benjamin and the Aura of the Artwork",
+    period: "Critical theory · 1935–1936",
+    focus: "Summarising an argument",
+    passage: [
+      "Walter Benjamin wrote his essay usually translated as 'The Work of Art in the Age of Mechanical Reproduction' in 1935; it was first published, in French translation, in 1936. Benjamin argued that even the most perfect reproduction lacks one element: the artwork's unique presence in time and place, which he called its aura.",
+      "For Benjamin, technologies such as photography and film detached the work from tradition and from the ritual contexts in which art had originally functioned. Reproduction brought images closer to the masses, allowing them to be seen anywhere and in any number. The decline of the aura was therefore not simply a loss; it opened up new political possibilities for art, at a time when Benjamin feared the aestheticisation of politics under fascism.",
+      "The essay has become one of the most cited texts in art history, media studies and museum studies. Critics have questioned whether the aura really declined: the celebrity of famous originals, such as crowds before a single painting in a museum, might suggest that reproduction intensifies the aura rather than destroying it."
+    ],
+    vocab: [
+      { term: "aura", pos: "n.", def: "(Benjamin) The unique presence of an original artwork in time and space, tied to its history and tradition.", example: "A reproduction lacks the aura of the original." },
+      { term: "reproduction", pos: "n.", def: "A copy of a work of art, especially one made by a mechanical or photographic process.", example: "Reproductions bring images to the masses." },
+      { term: "ritual", pos: "n./adj.", def: "Relating to religious or ceremonial practice.", example: "Art once served ritual functions." },
+      { term: "detach", pos: "v.", def: "To separate something from its context or support.", example: "Photography detaches the image from its setting." },
+      { term: "aestheticisation", pos: "n.", def: "The act of treating something (such as politics) primarily in terms of style or beauty.", example: "He warned against the aestheticisation of politics." },
+      { term: "intensify", pos: "v.", def: "To make or become stronger.", example: "Fame may intensify the aura." }
+    ],
+    mcq: [
+      { q: "What does Benjamin say a reproduction lacks?", options: ["Colour", "The work's unique presence in time and place", "A frame", "A signature"], answer: 1 },
+      { q: "Why was the decline of the aura not simply a loss for Benjamin?", options: ["It made art more expensive", "It opened new political possibilities", "It ended photography", "It restored ritual"], answer: 1 },
+      { q: "What criticism is mentioned in paragraph 3?", options: ["The essay was never published", "Reproduction may intensify the aura of famous originals", "Benjamin ignored film", "Photography is not art"], answer: 1 }
+    ],
+    gaps: [
+      { text: "Benjamin called the original's unique presence its ___.", answer: ["aura"] },
+      { text: "Photography can ___ an image from its original setting.", answer: ["detach"] },
+      { text: "Crowds around famous paintings may ___ rather than diminish the aura.", answer: ["intensify"] }
+    ],
+    language: {
+      task: "Summarising: summarise Benjamin's argument in no more than 40 words, using a reporting structure (<em>Benjamin argues/contends that…</em>) and your own words.",
+      model: "Benjamin contends that mechanical reproduction strips artworks of their aura, their unique existence in time and place, but argues that this loss also democratises art and creates new political potential."
+    },
+    discuss: [
+      "Does seeing a famous painting in person still feel different from seeing a reproduction? Why?",
+      "How might Benjamin's argument apply to digital images today?",
+      "Is the aura a property of the object or of our attitude towards it?"
+    ],
+    teacher: "Teach a summary routine: identify the claim, the reasons and the implication; then paraphrase with synonyms and changed structures. Avoid copying phrases from the passage. Note the present tense for reporting arguments (<em>Benjamin argues</em>)."
+  },
+  {
+    id: "kahlo",
+    title: "Frida Kahlo and the Politics of the Self",
+    period: "Mexican modernism · 1925–1954",
+    focus: "Relative clauses",
+    passage: [
+      "Frida Kahlo (1907–1954) was born in Coyoacán, Mexico City. In 1925 a collision between the bus she was travelling on and a tram left her with severe injuries, and she began to paint during her long recovery. In 1929 she married the muralist Diego Rivera, with whom she had a famously turbulent relationship.",
+      "Many of her works are self-portraits that combine Mexican folk traditions, pre-Columbian imagery and Catholic devotional painting. <em>The Two Fridas</em> (1939), now in the Museo de Arte Moderno in Mexico City, shows two versions of the artist seated side by side, their hearts exposed and joined by a single artery; it is often read in relation to her divorce from Rivera that year and to her mixed European and Mexican heritage.",
+      "André Breton claimed her as a Surrealist, but Kahlo rejected the label, insisting that she painted her own reality rather than dreams. Her reputation grew dramatically after her death, helped by feminist art history and by Hayden Herrera's biography <em>Frida</em> (1983). Some scholars now warn that her popular fame risks reducing complex paintings to illustrations of her life."
+    ],
+    vocab: [
+      { term: "muralist", pos: "n.", def: "An artist who paints large works directly on walls.", example: "Rivera was a celebrated muralist." },
+      { term: "turbulent", pos: "adj.", def: "Characterised by conflict, disorder or instability.", example: "Their marriage was turbulent." },
+      { term: "pre-Columbian", pos: "adj.", def: "Relating to the Americas before the arrival of Columbus in 1492.", example: "She drew on pre-Columbian imagery." },
+      { term: "devotional", pos: "adj.", def: "Used in or relating to religious worship.", example: "Catholic devotional painting shaped her style." },
+      { term: "heritage", pos: "n.", def: "Traditions, ancestry or culture passed down from previous generations.", example: "The painting explores her mixed heritage." },
+      { term: "reduce", pos: "v.", def: "(Academic) To simplify something complex into something narrower or lesser.", example: "Fame can reduce paintings to biography." }
+    ],
+    mcq: [
+      { q: "What happened in 1925?", options: ["She married Rivera", "She was badly injured in a bus accident", "She painted The Two Fridas", "She met Breton"], answer: 1 },
+      { q: "How did Kahlo respond to being called a Surrealist?", options: ["She embraced it", "She rejected the label", "She wrote a manifesto", "She ignored Breton"], answer: 1 },
+      { q: "What warning do some scholars give?", options: ["Her works are forgeries", "Fame may reduce her paintings to illustrations of her life", "She never painted self-portraits", "Rivera painted her works"], answer: 1 }
+    ],
+    gaps: [
+      { text: "Diego Rivera was a famous ___ who painted public walls.", answer: ["muralist"] },
+      { text: "She combined folk art with ___ imagery from before 1492.", answer: ["pre-Columbian"] },
+      { text: "The painting reflects her mixed European and Mexican ___.", answer: ["heritage"] }
+    ],
+    language: {
+      task: "Relative clauses: combine into one sentence using <em>who, which, whose</em> or <em>with whom</em>. <br><strong>Kahlo married Diego Rivera. She had a turbulent relationship with him.</strong>",
+      model: "In 1929 Kahlo married Diego Rivera, with whom she had a turbulent relationship. (Formal register prefers <em>with whom</em> to <em>who … with</em>.)"
+    },
+    discuss: [
+      "Is it possible, or desirable, to separate Kahlo's art from her biography?",
+      "Why might Kahlo have resisted the Surrealist label?",
+      "What does 'Fridamania' reveal about how art becomes popular?"
+    ],
+    teacher: "Contrast defining and non-defining relative clauses (commas), and formal preposition-fronting (<em>with whom, in which</em>). Links to the Gentileschi lesson on biographical readings."
+  },
+  {
+    id: "critics",
+    title: "Greenberg, Rosenberg and Abstract Expressionism",
+    period: "New York School · 1939–1960",
+    focus: "Comparing critical positions",
+    passage: [
+      "In the decades after the Second World War, two New York critics offered rival accounts of the new American painting. Clement Greenberg, whose essay 'Avant-Garde and Kitsch' appeared in <em>Partisan Review</em> in 1939, championed a formalist view. In 'Modernist Painting' (1960) he argued that each art should explore what is unique to its own medium; for painting, this meant an emphasis on the flatness of the picture surface.",
+      "Harold Rosenberg took a different approach. In 'The American Action Painters', published in <em>ARTnews</em> in 1952, he described the canvas as an arena in which to act, rather than a space in which to reproduce or design an object. For Rosenberg, what mattered was the event of painting and the artist's existential encounter with it.",
+      "Jackson Pollock and Willem de Kooning were central to both accounts, although the two critics valued them for different reasons. Greenberg's formalism dominated much American criticism into the 1960s, but later artists and historians criticised it for excluding content, politics and context. Rosenberg's emphasis on the act, meanwhile, anticipated later performance and process-based art."
+    ],
+    vocab: [
+      { term: "formalist", pos: "adj./n.", def: "Focusing on the formal qualities of art (line, colour, surface) rather than subject or context.", example: "Greenberg's formalist criticism prized flatness." },
+      { term: "medium", pos: "n.", def: "The material or technique an artist uses, such as oil paint or sculpture.", example: "Each art should explore its own medium." },
+      { term: "flatness", pos: "n.", def: "The two-dimensional quality of the picture surface.", example: "Modernist painting acknowledged its flatness." },
+      { term: "champion", pos: "v.", def: "To support or defend a cause or person publicly.", example: "He championed abstract painting." },
+      { term: "arena", pos: "n.", def: "A space of action or conflict.", example: "The canvas became an arena." },
+      { term: "anticipate", pos: "v.", def: "To come before and foreshadow a later development.", example: "His ideas anticipated performance art." }
+    ],
+    mcq: [
+      { q: "What did Greenberg emphasise as unique to painting?", options: ["Narrative", "Flatness of the picture surface", "Political content", "Performance"], answer: 1 },
+      { q: "How did Rosenberg describe the canvas?", options: ["As a window", "As an arena in which to act", "As a mirror", "As a flat design"], answer: 1 },
+      { q: "What criticism of Greenberg's formalism is mentioned?", options: ["It excluded content, politics and context", "It ignored Pollock", "It was never influential", "It praised realism"], answer: 0 }
+    ],
+    gaps: [
+      { text: "Greenberg's ___ approach focused on form rather than subject.", answer: ["formalist"] },
+      { text: "For Rosenberg, the canvas was an ___ for action.", answer: ["arena"] },
+      { text: "Rosenberg's ideas ___ later performance art.", answer: ["anticipated"] }
+    ],
+    language: {
+      task: "Comparing critical positions: write two to three sentences contrasting Greenberg and Rosenberg. Use <em>for X…, for Y…; while; in contrast; both…</em>.",
+      model: "For Greenberg, the value of Pollock's painting lay in its acknowledgement of the flat surface, while for Rosenberg it lay in the act of painting itself. Both critics, however, regarded the new American painting as historically decisive."
+    },
+    discuss: [
+      "Which critic's account is more useful for looking at a Pollock today?",
+      "Can criticism create a movement as much as describe one?",
+      "What is lost when art is discussed only in terms of form?"
+    ],
+    teacher: "Encourage precise attribution (<em>Greenberg argued…; in Rosenberg's view…</em>) and avoidance of false balance. Link to the Evolution of Art tab (Abstract Expressionism). Extension: Rosalind Krauss and later critiques of Greenbergian modernism."
   }
 ];
 

@@ -84,10 +84,11 @@ window.SPRINKLER_EVOLUTION = [
     lesson: "caravaggio",
     summary: "Dramatic, emotional and theatrical art, closely tied to the Counter-Reformation and to absolutist courts, with a parallel Dutch tradition of everyday subjects.",
     traits: ["Strong contrasts of light and dark", "Movement and theatricality", "Fusion of painting, sculpture and architecture"],
-    artists: ["Caravaggio", "Artemisia Gentileschi", "Bernini", "Rembrandt", "Velázquez"],
+    artists: ["Caravaggio", "Artemisia Gentileschi", "Bernini", "Rembrandt", "Velázquez", "Vermeer"],
     works: [
       { title: "The Calling of Saint Matthew (Caravaggio)", date: "1599–1600", place: "San Luigi dei Francesi, Rome", lesson: "caravaggio" },
       { title: "The Night Watch (Rembrandt)", date: "1642", place: "Rijksmuseum, Amsterdam" },
+      { title: "Girl with a Pearl Earring (Vermeer)", date: "c. 1665", place: "Mauritshuis, The Hague", lesson: "vermeer" },
       { title: "Ecstasy of Saint Teresa (Bernini)", date: "1647–1652", place: "Santa Maria della Vittoria, Rome" },
       { title: "Las Meninas (Velázquez)", date: "1656", place: "Museo del Prado, Madrid", lesson: "meninas" }
     ]
@@ -144,13 +145,14 @@ window.SPRINKLER_EVOLUTION = [
   },
   {
     name: "Impressionism",
+    lesson: "impressionism",
     dates: "c. 1867 – 1886",
     colour: "#6fb3c8",
     summary: "Painters outside the official Salon pursued fleeting effects of light and modern leisure, holding eight independent exhibitions between 1874 and 1886.",
     traits: ["Visible, broken brushwork", "Painting outdoors (en plein air)", "Modern urban and suburban life"],
     artists: ["Claude Monet", "Pierre-Auguste Renoir", "Berthe Morisot", "Edgar Degas", "Camille Pissarro"],
     works: [
-      { title: "Impression, Sunrise (Monet)", date: "1872", place: "Musée Marmottan Monet, Paris" },
+      { title: "Impression, Sunrise (Monet)", date: "1872", place: "Musée Marmottan Monet, Paris", lesson: "impressionism" },
       { title: "Bal du moulin de la Galette (Renoir)", date: "1876", place: "Musée d'Orsay, Paris" }
     ]
   },
@@ -205,6 +207,7 @@ window.SPRINKLER_EVOLUTION = [
   },
   {
     name: "Abstract Expressionism",
+    lesson: "critics",
     dates: "c. 1943 – 1960",
     colour: "#2f4858",
     summary: "The first American movement of international influence, centred in New York: large gestural or colour-field abstractions.",

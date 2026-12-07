@@ -19,7 +19,7 @@ No build step and no dependencies. Plain HTML, CSS and JavaScript.
 
 | Area | Contents |
 |---|---|
-| Lessons (7) | Alberti, Caravaggio, *Las Meninas*, *Olympia*, Duchamp's *Fountain*, Panofsky's iconology, Artemisia Gentileschi and Nochlin |
+| Lessons (13) | Alberti, Caravaggio, *Las Meninas*, *Olympia*, Duchamp's *Fountain*, Panofsky's iconology, Artemisia Gentileschi and Nochlin, Vermeer and optics, Hokusai and japonisme, the 1874 Impressionist exhibition, Benjamin's aura, Frida Kahlo, Greenberg and Rosenberg |
 | Read | C1 passage; glossed terms highlighted (hover for definition) |
 | Vocabulary | Flip cards: part of speech, definition, example |
 | Practice | Comprehension (multiple choice), vocabulary gap-fill with word bank, academic-language task (hedging, reporting verbs, nominalisation, concession, passive, defining, evaluation) |
