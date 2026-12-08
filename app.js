@@ -977,6 +977,14 @@
     });
   }
 
+  // ---------- O Andy (Pop Goes the Goo game) ----------
+  function viewOAndy() {
+    app.innerHTML = '<section class="hero oandy-hero"><h1>O Andy</h1>' +
+      '<p>Pop Goes the Goo: soak the pop-art paintings, spare the gold-framed masterpieces. Click, tap or press Space to fire.</p></section>' +
+      '<div class="game-wrap"><iframe class="game-frame" src="games/pop-goo.html" title="Pop Goes the Goo game" allow="fullscreen" allowfullscreen></iframe></div>' +
+      '<p class="game-links"><a href="games/pop-goo.html" target="_blank" rel="noopener">Play full screen ↗</a></p>';
+  }
+
   // ---------- routing ----------
   function route() {
     var parts = location.hash.replace(/^#\/?/, "").split("/");
@@ -993,6 +1001,7 @@
     else if (parts[0] === "festive") viewFestive();
     else if (parts[0] === "birds") viewBirds(parts[1]);
     else if (parts[0] === "music") viewMusic(parts[1]);
+    else if (parts[0] === "o-andy") viewOAndy();
     else if (parts[0] === "mysteries") parts[1] ? viewMystery(parts[1]) : viewMysteries();
     else viewHome();
     window.scrollTo(0, 0);
