@@ -195,6 +195,23 @@ details.festive > h3 { margin-top: 1rem; }
 .exchange .you { background: #e3f3ee; justify-self: end; }
 .exchange .you::before { content: "You: "; font-weight: 700; color: var(--teal); }
 
+.birds-hero { background: linear-gradient(120deg, #2f8f8a, #6c9f4c); }
+.bird-where { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.bird-search { display: flex; gap: .5rem; flex: 1 1 300px; }
+.bird-search .glossary-search { margin: 0; flex: 1; min-width: 0; }
+.bird-month { display: flex; align-items: center; gap: .4rem; margin-top: .7rem; font-weight: 600; color: var(--plum); cursor: pointer; }
+.bird-grid { margin-bottom: 1.4rem; }
+details.bird { padding: .7rem; }
+details.bird summary { display: flex; gap: .8rem; align-items: center; cursor: pointer; list-style: none; }
+details.bird summary::-webkit-details-marker { display: none; }
+details.bird summary img, .bird-noimg { width: 75px; height: 75px; flex: none; border-radius: 10px; object-fit: cover; background: #f1ece4; }
+.bird-noimg { display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+details.bird[open] summary { margin-bottom: .6rem; }
+.bird-more p { margin: .4rem 0; font-size: .95rem; }
+.bird-photo { display: block; width: 100%; height: auto; border-radius: 10px; }
+.bird-credit { font-size: .7rem; color: var(--muted); margin-top: .2rem; }
+.bird-links a { font-weight: 600; }
+
 .drink ul { margin: .4rem 0 .6rem; padding-left: 1.2rem; }
 .drink p { margin: .3rem 0; font-size: .95rem; }
 .drink .steps { margin: .3rem 0; padding-left: 1.3rem; font-size: .95rem; }
@@ -238,6 +255,7 @@ details.festive > h3 { margin-top: 1rem; }
   .gap input { min-width: 0; flex: 1 1 140px; }
   .table-scroll table { min-width: 560px; }
   .exchange .they, .exchange .you { max-width: 95%; }
+  .bird-where > .btn { width: 100%; }
   .tabs button, .btn { padding: .55rem 1rem; }
   /* iOS Safari zooms the page when a focused field's text is under 16px. */
   input, textarea, select { font-size: 16px !important; }
