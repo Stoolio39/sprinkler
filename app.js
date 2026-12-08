@@ -6,13 +6,31 @@
   var STORE_KEY = "sprinkler-progress-v1";
   var app = document.getElementById("app");
 
-  // ---------- state ----------
-  function load() {
-    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+  // Older Android WebViews lack NodeList.forEach.
+  if (window.NodeList && !NodeList.prototype.forEach) NodeList.prototype.forEach = Array.prototype.forEach;
+
+  // ---------- storage ----------
+  // Safari private browsing, some iOS file:// pages and locked-down Android
+  // WebViews throw on localStorage access. Fall back to memory so the app still runs.
+  var memStore = {};
+  var store = {
+    get: function (k) {
+      try { return window.localStorage.getItem(k); }
+      catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; }
+    },
+    set: function (k, v) {
+      memStore[k] = String(v);
+      try { window.localStorage.setItem(k, v); } catch (e) { /* quota or blocked: keep in memory */ }
+    }
+  };
+  function loadJSON(k) {
+    try { return JSON.parse(store.get(k)) || {}; }
     catch (e) { return {}; }
   }
-  var progress = load();
-  function save() { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); }
+
+  // ---------- state ----------
+  var progress = loadJSON(STORE_KEY);
+  function save() { store.set(STORE_KEY, JSON.stringify(progress)); }
   function lp(id) {
     if (!progress[id]) progress[id] = { read: false, mcq: {}, gaps: {}, firstTry: 0, tries: 0, done: false };
     return progress[id];
@@ -38,12 +56,12 @@
   function stripTags(s) { return String(s).replace(/<[^>]+>/g, ""); }
 
   var toastTimer;
-  function toast(msg) {
+  function toast(msg, ms) {
     var t = document.getElementById("toast");
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, ms || 2600);
   }
 
   function sprinkle(n) {
@@ -84,7 +102,8 @@
         var m = part.match(re);
         if (m) {
           used[v.term] = true;
-          spans.push('<span class="term-hl" title="' + esc(stripTags(v.def)) + '">' + m[1] + '</span>');
+          var def = esc(stripTags(v.def));
+          spans.push('<span class="term-hl" tabindex="0" role="button" title="' + def + '" data-def="' + def + '">' + m[1] + '</span>');
           part = part.replace(re, "\u0000" + (spans.length - 1) + "\u0000");
         }
       });
@@ -159,7 +178,7 @@
     var p = lp(l.id);
     panel.innerHTML =
       '<div class="card passage">' + highlightTerms("<p>" + l.passage.join("</p><p>") + "</p>", l.vocab) +
-      '<p class="hint" style="font-family:inherit;font-size:.85rem">Highlighted words are in the vocabulary list. Hover for a definition.</p>' +
+      '<p class="hint" style="font-family:inherit;font-size:.85rem">Highlighted words are in the vocabulary list. Hover or tap for a definition.</p>' +
       '<button class="btn warm" id="readBtn">' + (p.read ? "✓ Read. Go to vocabulary" : "I've read this passage") + '</button></div>' +
       '<div class="teacher-only teacher-box"><strong>Teacher notes.</strong> ' + l.teacher + '</div>';
     document.getElementById("readBtn").addEventListener("click", function () {
@@ -177,7 +196,7 @@
       '<div class="vocab-list">' + l.vocab.map(function (v) {
         return '<div class="card flip" tabindex="0" role="button" aria-expanded="false">' +
           '<h3>' + esc(v.term) + ' <span class="pos">' + esc(v.pos) + '</span></h3>' +
-          '<div class="hint">Click to reveal</div>' +
+          '<div class="hint">Tap to reveal</div>' +
           '<div class="back"><div>' + v.def + '</div><div class="example">“' + esc(v.example) + '”</div></div>' +
           '</div>';
       }).join("") + '</div>' +
@@ -213,7 +232,7 @@
         var parts = g.text.split("___");
         var solved = !!p.gaps[gi];
         return '<div class="q gap" data-gi="' + gi + '"><span>' + (gi + 1) + '. ' + parts[0] + '</span>' +
-          '<input aria-label="Answer ' + (gi + 1) + '" class="' + (solved ? "right" : "") + '" value="' + (solved ? esc(g.answer[0]) : "") + '">' +
+          '<input aria-label="Answer ' + (gi + 1) + '" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done" class="' + (solved ? "right" : "") + '" value="' + (solved ? esc(g.answer[0]) : "") + '">' +
           '<span>' + (parts[1] || "") + '</span>' +
           '<button class="btn secondary">Check</button>' +
           '<span class="teacher-only" style="color:var(--plum);font-size:.85rem">Key: ' + esc(g.answer.join(" / ")) + '</span>' +
@@ -290,12 +309,8 @@
 
   // ---------- lesson planning ----------
   var PLAN_KEY = "sprinkler-plans-v1";
-  function loadPlans() {
-    try { return JSON.parse(localStorage.getItem(PLAN_KEY)) || {}; }
-    catch (e) { return {}; }
-  }
-  var plans = loadPlans();
-  function savePlans() { localStorage.setItem(PLAN_KEY, JSON.stringify(plans)); }
+  var plans = loadJSON(PLAN_KEY);
+  function savePlans() { store.set(PLAN_KEY, JSON.stringify(plans)); }
 
   function defaultStages(l) {
     var terms = l.vocab.map(function (v) { return v.term; }).join(", ");
@@ -339,7 +354,7 @@
         '<h3>Objectives</h3>' +
         '<textarea id="planObjectives" rows="4">' + esc(plan.objectives) + '</textarea>' +
         '<h3 style="margin-top:1rem">Stages</h3>' +
-        '<table class="plan-table"><thead><tr><th>Done</th><th>Stage</th><th>Min</th><th>Activity</th></tr></thead><tbody>' +
+        '<div class="table-scroll"><table class="plan-table"><thead><tr><th>Done</th><th>Stage</th><th>Min</th><th>Activity</th></tr></thead><tbody>' +
         plan.stages.map(function (st, i) {
           return '<tr data-i="' + i + '">' +
             '<td><input type="checkbox" class="st-done" aria-label="Mark ' + esc(st.name) + ' done"' + (st.done ? " checked" : "") + '></td>' +
@@ -347,7 +362,7 @@
             '<td><input type="number" min="0" max="120" class="st-mins" value="' + esc(st.mins) + '" aria-label="' + esc(st.name) + ' minutes"></td>' +
             '<td><textarea class="st-act" rows="2" aria-label="' + esc(st.name) + ' activity">' + esc(st.activity) + '</textarea></td></tr>';
         }).join("") +
-        '</tbody></table>' +
+        '</tbody></table></div>' +
         '<h3 style="margin-top:1rem">Homework</h3>' +
         '<textarea id="planHomework" rows="3">' + esc(plan.homework) + '</textarea>' +
         '<h3 style="margin-top:1rem">Teacher\'s own notes</h3>' +
@@ -366,8 +381,10 @@
         document.getElementById("planTotal").textContent = total();
       });
       row.querySelector(".st-act").addEventListener("input", function (e) { st.activity = e.target.value; savePlans(); });
+      row.classList.toggle("is-done", !!st.done);
       row.querySelector(".st-done").addEventListener("change", function (e) {
         st.done = e.target.checked; savePlans();
+        row.classList.toggle("is-done", st.done);
         if (plan.stages.every(function (s) { return s.done; })) { sprinkle(50); toast("Session delivered. Wonderful teaching!"); }
       });
     });
@@ -445,9 +462,9 @@
   // ---------- murder mysteries ----------
   var MYSTERIES = window.SPRINKLER_MYSTERIES || [];
   var MYST_KEY = "sprinkler-mysteries-v1";
-  var myst = (function () { try { return JSON.parse(localStorage.getItem(MYST_KEY)) || {}; } catch (e) { return {}; } })();
+  var myst = loadJSON(MYST_KEY);
   function mp(id) { return myst[id] || (myst[id] = { mcq: {}, guess: "", revealed: false }); }
-  function saveMyst() { localStorage.setItem(MYST_KEY, JSON.stringify(myst)); }
+  function saveMyst() { store.set(MYST_KEY, JSON.stringify(myst)); }
 
   function viewMysteries() {
     app.innerHTML = '<h1>Mysteries</h1>' +
@@ -611,7 +628,7 @@
     rows.sort(function (a, b) { return a.term.localeCompare(b.term); });
     app.innerHTML = '<h1>Glossary</h1><p class="focus">' + rows.length + ' terms from all lessons.</p>' +
       '<input class="glossary-search" id="gq" placeholder="Search terms or definitions…" aria-label="Search glossary">' +
-      '<table><thead><tr><th>Term</th><th>Definition</th><th>Lesson</th></tr></thead><tbody id="gbody"></tbody></table>';
+      '<div class="table-scroll"><table><thead><tr><th>Term</th><th>Definition</th><th>Lesson</th></tr></thead><tbody id="gbody"></tbody></table></div>';
     var body = document.getElementById("gbody");
     function render(q) {
       q = (q || "").toLowerCase();
@@ -667,12 +684,23 @@
 
   // ---------- teacher mode ----------
   var tm = document.getElementById("teacherMode");
-  tm.checked = localStorage.getItem("sprinkler-teacher") === "1";
+  tm.checked = store.get("sprinkler-teacher") === "1";
   document.body.classList.toggle("teacher", tm.checked);
   tm.addEventListener("change", function () {
     document.body.classList.toggle("teacher", tm.checked);
-    localStorage.setItem("sprinkler-teacher", tm.checked ? "1" : "0");
+    store.set("sprinkler-teacher", tm.checked ? "1" : "0");
     route();
+  });
+
+  // Touch screens have no hover, so glossed terms show their definition on tap.
+  app.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest(".term-hl");
+    if (t) toast(t.textContent + ": " + t.getAttribute("data-def"), 6000);
+  });
+  app.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("term-hl")) {
+      e.preventDefault(); e.target.click();
+    }
   });
 
   window.addEventListener("hashchange", route);
