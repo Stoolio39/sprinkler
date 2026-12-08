@@ -30,12 +30,15 @@ No build step and no dependencies. Plain HTML, CSS and JavaScript.
 | Mysteries | Main tab of 7 famous murder mysteries (Poe, Conan Doyle, Chesterton, Christie). Each has an original summary of the case, key words, comprehension questions, discussion prompts, a "Whodunit?" guess box and a spoiler-hidden solution. Content in `data/mysteries.js` |
 | Evolution of Art | Main tab with a timeline of 20 periods and movements, from prehistoric to contemporary. Each shows dates, a summary, characteristics, key artists and key works with their locations, and links to related lessons. Content in `data/evolution.js` |
 | Festive | Main tab of progressive talking points for festive family gatherings: ground rules for calm conversation, polite phrases, and 7 topics (climate, healthcare, wages, immigration, LGBTQ+ equality, housing, public services). Each topic has an opener, talking points, "if they say / you could say" replies and common ground. Content in `data/festive.js` |
+| Birds | Main tab of wild birds recorded near you. Use your device location or search for a town; shows up to 48 species seen within 25 km, most-sighted first, with photo, scientific name, sighting count and conservation status. Tap a bird for a larger photo, a Wikipedia summary and links. Optional "only this month" filter. Also bird vocabulary, phrases for describing a bird, and discussion prompts. Species come live from [iNaturalist](https://www.inaturalist.org) (research-grade, wild sightings); place search uses [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api). Needs an internet connection. Location is rounded to about 1 km and only sent to iNaturalist. Language content in `data/birds.js` |
 | Glossary | Every term, searchable |
 | Progress | Overall %, lessons complete, first-try accuracy; reset button |
 | Teacher mode | Header toggle. Shows answer keys, model answers and teacher notes |
 | Motivation | Encouraging feedback on every answer, progress meters, confetti "sprinkles" on success |
 
 Progress is saved in the browser's `localStorage` only.
+
+"Use my location" on the Birds tab needs the page served over https or from localhost. Phones block it for `file://` pages, so use place search there.
 
 ## Files
 

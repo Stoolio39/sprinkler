@@ -620,6 +620,150 @@
     render();
   }
 
+  // ---------- birds (live from iNaturalist) ----------
+  var INAT = "https://api.inaturalist.org/v1/";
+  var GEO = "https://geocoding-api.open-meteo.com/v1/search";
+  var BIRD_KEY = "sprinkler-birds-v1";
+  var birdPrefs = loadJSON(BIRD_KEY); // { where: { lat, lng, label }, month: bool }
+  function saveBirdPrefs() { store.set(BIRD_KEY, JSON.stringify(birdPrefs)); }
+  var birdCache = {};
+
+  function getJSON(url) {
+    if (birdCache[url]) return Promise.resolve(birdCache[url]);
+    return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (j) { birdCache[url] = j; return j; });
+  }
+
+  function viewBirds() {
+    var B = window.SPRINKLER_BIRDS || { vocab: [], phrases: [], prompts: [] };
+    var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var thisMonth = new Date().getMonth();
+    app.innerHTML = '<section class="hero birds-hero"><h1>Birds</h1>' +
+      '<p>Wild birds recorded near you, from verified iNaturalist sightings. Use your location or search for a place.</p></section>' +
+      '<div class="card" style="margin-top:1rem">' +
+        '<div class="bird-where">' +
+          '<button class="btn" id="bLocate">📍 Use my location</button>' +
+          '<form id="bSearch" class="bird-search" role="search">' +
+            '<input class="glossary-search" id="bPlace" placeholder="Or type a town, region or country…" aria-label="Search for a place" autocomplete="off" enterkeyhint="search">' +
+            '<button class="btn secondary" type="submit">Search</button>' +
+          '</form>' +
+        '</div>' +
+        '<div id="bPlaces" class="tabs" style="margin:.4rem 0 0"></div>' +
+        '<label class="bird-month"><input type="checkbox" id="bMonth"' + (birdPrefs.month ? " checked" : "") + '> Only birds seen in ' + months[thisMonth] + '</label>' +
+        '<p class="hint" style="margin:.4rem 0 0">Your location is rounded to about 1 km and sent only to iNaturalist to find nearby sightings. It is remembered in this browser.</p>' +
+      '</div>' +
+      '<p id="bStatus" class="focus" style="margin-top:1rem" role="status"></p>' +
+      '<div class="grid bird-grid" id="bGrid"></div>' +
+      '<div class="grid">' +
+        '<div class="card"><h2 style="margin-top:0">Bird words</h2><table class="plan-table"><tbody>' + B.vocab.map(function (v) {
+          return '<tr><td style="width:auto;text-align:left"><strong>' + esc(v.term) + '</strong></td><td>' + esc(v.def) + '</td></tr>';
+        }).join("") + '</tbody></table></div>' +
+        '<div class="card"><h2 style="margin-top:0">Describe a bird</h2><div class="wordbank">' + B.phrases.map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("") + '</div>' +
+          '<h3>Discuss</h3><ol class="discuss">' + B.prompts.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + '</ol></div>' +
+      '</div>';
+
+    var status = document.getElementById("bStatus"), grid = document.getElementById("bGrid"),
+        places = document.getElementById("bPlaces"), monthBox = document.getElementById("bMonth");
+    var token = 0;
+
+    function load() {
+      var w = birdPrefs.where;
+      if (!w) { status.textContent = "Choose a location to see its birds."; grid.innerHTML = ""; return; }
+      var q = "lat=" + w.lat + "&lng=" + w.lng + "&radius=25";
+      var url = INAT + "observations/species_counts?" + q + "&iconic_taxa=Aves&quality_grade=research&captive=false&rank=species&per_page=48&locale=en" +
+        (birdPrefs.month ? "&month=" + (thisMonth + 1) : "");
+      var mine = ++token;
+      status.textContent = "Looking for birds near " + w.label + "…";
+      grid.innerHTML = "";
+      getJSON(url).then(function (j) {
+        if (mine !== token) return;
+        if (!j.results.length) { status.textContent = "No verified bird sightings found near " + w.label + ". Try a larger place or turn off the month filter."; return; }
+        status.textContent = j.total_results + " species recorded within 25 km of " + w.label + (birdPrefs.month ? " in " + months[thisMonth] : "") +
+          ". Showing the " + j.results.length + " most often seen. Tap a bird to learn more.";
+        grid.innerHTML = j.results.map(function (r) {
+          var t = r.taxon, ph = t.default_photo;
+          var cs = t.conservation_status && t.conservation_status.status_name;
+          return '<details class="card bird" data-id="' + t.id + '">' +
+            '<summary>' +
+              (ph ? '<img src="' + esc(ph.square_url) + '" alt="" loading="lazy" width="75" height="75">' : '<span class="bird-noimg" aria-hidden="true">🐦</span>') +
+              '<span><strong>' + esc(t.preferred_common_name || t.name) + '</strong>' +
+              '<span class="pos" style="display:block">' + esc(t.name) + '</span>' +
+              '<span class="focus">' + r.count.toLocaleString() + ' sightings' + (cs ? ' · <span class="badge">' + esc(cs) + '</span>' : "") + '</span></span>' +
+            '</summary>' +
+            '<div class="bird-more"><p class="hint">Loading…</p></div>' +
+            '</details>';
+        }).join("");
+        grid.querySelectorAll("details.bird").forEach(function (d) {
+          d.addEventListener("toggle", function () {
+            if (!d.open || d.dataset.loaded) return;
+            d.dataset.loaded = "1";
+            var more = d.querySelector(".bird-more");
+            getJSON(INAT + "taxa/" + d.dataset.id + "?locale=en").then(function (tj) {
+              var t = tj.results[0], ph = t.default_photo;
+              more.innerHTML =
+                (ph && ph.medium_url ? '<img class="bird-photo" src="' + esc(ph.medium_url) + '" alt="' + esc(t.preferred_common_name || t.name) + '" loading="lazy">' +
+                  '<div class="bird-credit">' + esc(ph.attribution) + '</div>' : "") +
+                '<p>' + esc(stripTags(t.wikipedia_summary || "No summary available.")) + '</p>' +
+                '<p class="bird-links">' +
+                  (t.wikipedia_url ? '<a href="' + esc(t.wikipedia_url) + '" target="_blank" rel="noopener">Wikipedia</a> · ' : "") +
+                  '<a href="https://www.inaturalist.org/taxa/' + t.id + '" target="_blank" rel="noopener">iNaturalist</a></p>';
+            }).catch(function () { d.dataset.loaded = ""; more.innerHTML = '<p class="hint">Could not load details. Check your connection and try again.</p>'; });
+          });
+        });
+      }).catch(function () {
+        if (mine !== token) return;
+        status.textContent = "Could not reach iNaturalist. Check your internet connection and try again.";
+      });
+    }
+
+    function setWhere(w) { birdPrefs.where = w; saveBirdPrefs(); places.innerHTML = ""; load(); }
+
+    document.getElementById("bLocate").addEventListener("click", function () {
+      if (!navigator.geolocation) { status.textContent = "This browser can't share its location. Search for a place instead."; return; }
+      status.textContent = "Finding your location…";
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = Math.round(pos.coords.latitude * 100) / 100, lng = Math.round(pos.coords.longitude * 100) / 100;
+        setWhere({ lat: lat, lng: lng, label: "you" });
+      }, function (err) {
+        status.textContent = (err.code === 1
+          ? "Location access was declined."
+          : location.protocol === "file:" || !window.isSecureContext
+            ? "Location only works when the app is opened over https or from localhost."
+            : "Your location could not be found.") + " Search for a place instead.";
+        document.getElementById("bPlace").focus();
+      }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+    });
+
+    document.getElementById("bSearch").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var term = document.getElementById("bPlace").value.trim();
+      if (!term) return;
+      document.getElementById("bPlace").blur();
+      status.textContent = "Searching for " + term + "…";
+      // Open-Meteo's geocoder finds towns and cities reliably; iNaturalist's place search favours small parks and sites.
+      getJSON(GEO + "?count=8&language=en&format=json&name=" + encodeURIComponent(term)).then(function (j) {
+        var res = (j.results || []).map(function (p) {
+          return { lat: Math.round(p.latitude * 100) / 100, lng: Math.round(p.longitude * 100) / 100,
+                   label: [p.name, p.admin1, p.country].filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join(", ") };
+        });
+        if (!res.length) { status.textContent = "No place called " + term + " found. Try a nearby town or city."; places.innerHTML = ""; return; }
+        if (res.length === 1) { setWhere(res[0]); return; }
+        status.textContent = "Which place did you mean?";
+        places.innerHTML = res.map(function (p, i) {
+          return '<button type="button" data-i="' + i + '">' + esc(p.label) + '</button>';
+        }).join("");
+        places.querySelectorAll("button").forEach(function (b) {
+          b.addEventListener("click", function () { setWhere(res[+b.dataset.i]); });
+        });
+      }).catch(function () { status.textContent = "Could not search for places. Check your internet connection and try again."; });
+    });
+
+    monthBox.addEventListener("change", function () { birdPrefs.month = monthBox.checked; saveBirdPrefs(); load(); });
+    load();
+  }
+
   function viewGlossary() {
     var rows = [];
     LESSONS.forEach(function (l) {
@@ -677,6 +821,7 @@
     else if (parts[0] === "recipes") viewRecipes();
     else if (parts[0] === "evolution") viewEvolution();
     else if (parts[0] === "festive") viewFestive();
+    else if (parts[0] === "birds") viewBirds();
     else if (parts[0] === "mysteries") parts[1] ? viewMystery(parts[1]) : viewMysteries();
     else viewHome();
     window.scrollTo(0, 0);
