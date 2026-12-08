@@ -620,6 +620,94 @@
     render();
   }
 
+  // ---------- music ----------
+  var MUSIC_KEY = "sprinkler-music-v1";
+  var musicProg = loadJSON(MUSIC_KEY); // { artistId: { answered: { qi: true }, firstTry: n } }
+  function saveMusic() { store.set(MUSIC_KEY, JSON.stringify(musicProg)); }
+  function mup(id) { return musicProg[id] || (musicProg[id] = { answered: {}, firstTry: 0 }); }
+
+  function viewMusic(sub) {
+    var M = window.SPRINKLER_MUSIC || { artists: [], vocab: [], prompts: [] };
+    var a = M.artists.filter(function (x) { return x.id === sub; })[0] || M.artists[0];
+    if (!a) { app.innerHTML = "<h1>Music</h1>"; return; }
+    var p = mup(a.id);
+    var teacher = document.body.classList.contains("teacher");
+    function score() { return Object.keys(p.answered).length; }
+
+    app.innerHTML = '<section class="hero music-hero"><h1>Music</h1>' +
+      '<p>Profiles, essential songs and trivia: three artists with long, influential careers.</p></section>' +
+      '<div class="tabs">' + M.artists.map(function (x) {
+        var xp = mup(x.id), n = Object.keys(xp.answered).length;
+        return '<a class="tab-link' + (x.id === a.id ? " active" : "") + '" href="#/music/' + x.id + '">' + esc(x.name) +
+          (n === x.quiz.length ? " ✓" : "") + '</a>';
+      }).join("") + '</div>' +
+
+      '<div class="card artist" style="border-top:5px solid ' + a.colour + '">' +
+        '<div class="period" style="color:' + a.colour + '">' + esc(a.tagline) + '</div>' +
+        '<h2 style="margin:.1rem 0 .6rem">' + esc(a.name) + '</h2>' +
+        '<table class="plan-table facts"><tbody>' + a.facts.map(function (f) {
+          return '<tr><th scope="row">' + esc(f[0]) + '</th><td>' + esc(f[1]) + '</td></tr>';
+        }).join("") + '</tbody></table>' +
+        '<div class="passage" style="margin-top:1rem">' + a.about.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + '</div>' +
+      '</div>' +
+
+      '<div class="grid">' +
+        '<div class="card"><h2 style="margin-top:0">Key albums</h2><ol class="album-list">' + a.albums.map(function (al) {
+          return '<li><span class="badge">' + esc(al[0]) + '</span> <em>' + esc(al[1]) + '</em></li>';
+        }).join("") + '</ol></div>' +
+        '<div class="card"><h2 style="margin-top:0">Essential songs</h2><ul class="song-list">' + a.songs.map(function (s) {
+          return '<li><strong>' + esc(s[0]) + '</strong> <span class="pos">(' + esc(s[1]) + ')</span><br><span class="focus">' + esc(s[2]) + '</span></li>';
+        }).join("") + '</ul></div>' +
+      '</div>' +
+
+      '<div class="card" style="margin-top:1rem"><div class="plan-head"><h2 style="margin:0">Trivia</h2>' +
+        '<span class="badge" id="mScore">' + score() + ' / ' + a.quiz.length + '</span></div>' +
+        '<div class="meter dark" style="margin:.6rem 0 1rem"><span id="mMeter" style="width:' + Math.round(100 * score() / a.quiz.length) + '%"></span></div>' +
+        a.quiz.map(function (q, qi) {
+          return '<div class="q" data-qi="' + qi + '"><div><strong>' + (qi + 1) + '.</strong> ' + esc(q.q) + '</div>' +
+            '<div class="opts">' + q.options.map(function (o, oi) {
+              return '<button data-oi="' + oi + '" class="' + (p.answered[qi] && oi === q.answer ? "right" : "") +
+                (teacher && oi === q.answer ? " key" : "") + '">' + esc(o) + '</button>';
+            }).join("") + '</div><div class="feedback"></div></div>';
+        }).join("") +
+        '<p><button class="btn secondary" id="mReset">Try this quiz again</button></p>' +
+      '</div>' +
+
+      '<div class="grid">' +
+        '<div class="card"><h2 style="margin-top:0">Music words</h2><table class="plan-table"><tbody>' + M.vocab.map(function (v) {
+          return '<tr><td style="width:auto;text-align:left"><strong>' + esc(v.term) + '</strong></td><td>' + esc(v.def) + '</td></tr>';
+        }).join("") + '</tbody></table></div>' +
+        '<div class="card"><h2 style="margin-top:0">Discuss</h2><ol class="discuss">' + M.prompts.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ol></div>' +
+      '</div>';
+
+    app.querySelectorAll(".q[data-qi]").forEach(function (qEl) {
+      var qi = +qEl.dataset.qi, q = a.quiz[qi], fb = qEl.querySelector(".feedback"), tried = false;
+      qEl.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (p.answered[qi]) return;
+          if (+b.dataset.oi === q.answer) {
+            b.classList.add("right"); p.answered[qi] = true; if (!tried) p.firstTry++; saveMusic();
+            fb.className = "feedback ok"; fb.textContent = pick(CHEERS.correct); sprinkle(12);
+            document.getElementById("mScore").textContent = score() + " / " + a.quiz.length;
+            document.getElementById("mMeter").style.width = Math.round(100 * score() / a.quiz.length) + "%";
+            if (score() === a.quiz.length) {
+              var tab = app.querySelector("a.tab-link.active");
+              if (tab && tab.textContent.indexOf("✓") < 0) tab.textContent += " ✓";
+              sprinkle(80);
+              toast("All " + a.quiz.length + " answered, " + p.firstTry + " on the first try. Brilliant!");
+            }
+          } else {
+            b.classList.add("wrong"); tried = true;
+            fb.className = "feedback no"; fb.textContent = pick(CHEERS.wrong);
+          }
+        });
+      });
+    });
+    document.getElementById("mReset").addEventListener("click", function () {
+      musicProg[a.id] = { answered: {}, firstTry: 0 }; saveMusic(); viewMusic(a.id);
+    });
+  }
+
   // ---------- birds (live from iNaturalist) ----------
   var INAT = "https://api.inaturalist.org/v1/";
   var GEO = "https://geocoding-api.open-meteo.com/v1/search";
@@ -636,13 +724,95 @@
     }).then(function (j) { birdCache[url] = j; return j; });
   }
 
-  function viewBirds() {
+  function birdTabs(active) {
+    return '<div class="tabs">' + [["", "Near you"], ["cape-town", "Cape Town garden birds"]].map(function (t) {
+      return '<a class="tab-link' + (t[0] === active ? " active" : "") + '" href="#/birds' + (t[0] ? "/" + t[0] : "") + '">' + t[1] + '</a>';
+    }).join("") + '</div>';
+  }
+
+  var CT_STATUS = {
+    resident: null,
+    fynbos: ["Fynbos only", "done"],
+    southwest: ["Only in SW southern Africa", "done"],
+    summer: ["Mainly summer", ""],
+    introduced: ["Introduced", "intro"]
+  };
+
+  function viewCapeTown() {
+    var C = window.SPRINKLER_CAPETOWN_BIRDS || { groups: [], birds: [], tips: [] };
+    var current = "All";
+    app.innerHTML = '<section class="hero birds-hero"><h1>Birds</h1>' +
+      '<p>' + C.birds.length + ' birds you are likely to see in a Cape Town garden, chosen from the species most often recorded around the Cape Peninsula.</p></section>' +
+      birdTabs("cape-town") +
+      '<div class="tabs" id="ctGroups" style="margin-top:0">' + ["All"].concat(C.groups).map(function (g) {
+        return '<button data-g="' + esc(g) + '" class="' + (g === current ? "active" : "") + '">' + esc(g) + '</button>';
+      }).join("") + '</div>' +
+      '<div class="grid bird-grid" id="ctGrid">' + C.birds.map(function (b) {
+        var s = CT_STATUS[b.status];
+        return '<details class="card bird ct-bird" data-group="' + esc(b.group) + '" data-id="' + b.id + '">' +
+          '<summary><span class="bird-noimg ct-img" aria-hidden="true">🐦</span>' +
+            '<span><strong>' + esc(b.name) + '</strong>' +
+            '<span class="pos" style="display:block">' + esc(b.sci) + '</span>' +
+            '<span class="focus">' + esc(b.group) + (s ? ' · <span class="badge ' + s[1] + '">' + s[0] + '</span>' : "") + '</span></span>' +
+          '</summary>' +
+          '<div class="bird-more">' +
+            '<div class="ct-photo"></div>' +
+            '<p><strong>Look for.</strong> ' + esc(b.look) + '</p>' +
+            '<p><strong>Listen for.</strong> ' + esc(b.listen) + '</p>' +
+            '<p><strong>In the garden.</strong> ' + esc(b.garden) + '</p>' +
+            '<p class="example">' + esc(b.fact) + '</p>' +
+            '<p class="bird-links"><a href="https://www.inaturalist.org/taxa/' + b.id + '" target="_blank" rel="noopener">iNaturalist</a></p>' +
+          '</div></details>';
+      }).join("") + '</div>' +
+      '<div class="grid">' +
+        '<div class="card"><h2 style="margin-top:0">Make your garden bird-friendly</h2><ul>' +
+          C.tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>' +
+        '<div class="card"><h2 style="margin-top:0">What else is about?</h2>' +
+          '<p>See every wild bird recorded near Cape Town, including this month\'s sightings.</p>' +
+          '<button class="btn" id="ctLive">Live sightings around Cape Town</button></div>' +
+      '</div>';
+
+    var grid = document.getElementById("ctGrid");
+    document.querySelectorAll("#ctGroups button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        current = btn.dataset.g;
+        document.querySelectorAll("#ctGroups button").forEach(function (x) { x.classList.toggle("active", x === btn); });
+        grid.querySelectorAll(".ct-bird").forEach(function (d) {
+          d.style.display = current === "All" || d.dataset.group === current ? "" : "none";
+        });
+      });
+    });
+    grid.querySelectorAll(".ct-bird").forEach(function (d) {
+      d.addEventListener("toggle", function () { if (d.open) sprinkle(6); });
+    });
+    document.getElementById("ctLive").addEventListener("click", function () {
+      birdPrefs.where = { lat: -33.93, lng: 18.42, label: "Cape Town, Western Cape, South Africa" };
+      saveBirdPrefs();
+      location.hash = "#/birds";
+    });
+
+    // Photos are a bonus: the text works offline, and one request fetches every photo.
+    getJSON(INAT + "taxa/" + C.birds.map(function (b) { return b.id; }).join(",") + "?locale=en").then(function (j) {
+      j.results.forEach(function (t) {
+        var d = grid.querySelector('.ct-bird[data-id="' + t.id + '"]'), ph = t.default_photo;
+        if (!d || !ph) return;
+        var name = d.querySelector("strong").textContent;
+        d.querySelector(".ct-img").outerHTML = '<img src="' + esc(ph.square_url) + '" alt="" loading="lazy" width="75" height="75">';
+        d.querySelector(".ct-photo").innerHTML = '<img class="bird-photo" src="' + esc(ph.medium_url) + '" alt="' + esc(name) + '" loading="lazy">' +
+          '<div class="bird-credit">' + esc(ph.attribution) + '</div>';
+      });
+    }).catch(function () { /* offline: keep emoji placeholders */ });
+  }
+
+  function viewBirds(sub) {
+    if (sub === "cape-town") { viewCapeTown(); return; }
     var B = window.SPRINKLER_BIRDS || { vocab: [], phrases: [], prompts: [] };
     var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     var thisMonth = new Date().getMonth();
     app.innerHTML = '<section class="hero birds-hero"><h1>Birds</h1>' +
       '<p>Wild birds recorded near you, from verified iNaturalist sightings. Use your location or search for a place.</p></section>' +
-      '<div class="card" style="margin-top:1rem">' +
+      birdTabs("") +
+      '<div class="card">' +
         '<div class="bird-where">' +
           '<button class="btn" id="bLocate">📍 Use my location</button>' +
           '<form id="bSearch" class="bird-search" role="search">' +
@@ -821,7 +991,8 @@
     else if (parts[0] === "recipes") viewRecipes();
     else if (parts[0] === "evolution") viewEvolution();
     else if (parts[0] === "festive") viewFestive();
-    else if (parts[0] === "birds") viewBirds();
+    else if (parts[0] === "birds") viewBirds(parts[1]);
+    else if (parts[0] === "music") viewMusic(parts[1]);
     else if (parts[0] === "mysteries") parts[1] ? viewMystery(parts[1]) : viewMysteries();
     else viewHome();
     window.scrollTo(0, 0);

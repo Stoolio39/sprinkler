@@ -96,6 +96,13 @@ a.card:active { border-color: var(--gold); }
   font: inherit; font-weight: 600; color: var(--muted); cursor: pointer;
 }
 .tabs button.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+.tabs a.tab-link {
+  border: 1px solid var(--line); background: var(--paper); padding: .45rem 1rem; border-radius: 99px;
+  font-weight: 600; color: var(--muted); text-decoration: none;
+}
+.tabs a.tab-link.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.badge.intro { background: #fbe1dc; color: var(--bad); }
+.ct-photo .bird-photo { margin-bottom: .2rem; }
 
 .passage p { margin: 0 0 1rem; font-family: Georgia, serif; font-size: 1.08rem; }
 .term-hl { background: linear-gradient(transparent 60%, #fde3a6 60%); cursor: help; border-radius: 2px; }
@@ -212,6 +219,14 @@ details.bird[open] summary { margin-bottom: .6rem; }
 .bird-credit { font-size: .7rem; color: var(--muted); margin-top: .2rem; }
 .bird-links a { font-weight: 600; }
 
+.music-hero { background: linear-gradient(120deg, #3d3a4b, #7a1f2b 60%, #b0413e); }
+.artist .facts th { width: 8rem; text-align: left !important; background: transparent; font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.artist .facts { box-shadow: none; }
+.album-list, .song-list { margin: 0; padding-left: 0; list-style: none; }
+.album-list li { margin-bottom: .4rem; }
+.album-list .badge { min-width: 3.2rem; text-align: center; }
+.song-list li { margin-bottom: .7rem; line-height: 1.4; }
+
 .drink ul { margin: .4rem 0 .6rem; padding-left: 1.2rem; }
 .drink p { margin: .3rem 0; font-size: .95rem; }
 .drink .steps { margin: .3rem 0; padding-left: 1.3rem; font-size: .95rem; }
@@ -256,6 +271,8 @@ details.bird[open] summary { margin-bottom: .6rem; }
   .table-scroll table { min-width: 560px; }
   .exchange .they, .exchange .you { max-width: 95%; }
   .bird-where > .btn { width: 100%; }
+  .artist .facts th, .artist .facts td { display: block; width: auto; padding: .15rem 0; border: 0; }
+  .artist .facts td { padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
   .tabs button, .btn { padding: .55rem 1rem; }
   /* iOS Safari zooms the page when a focused field's text is under 16px. */
   input, textarea, select { font-size: 16px !important; }
